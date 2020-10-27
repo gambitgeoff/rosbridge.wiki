@@ -26,10 +26,10 @@ private void setupROSBridge()
     mTopic.advertise();
 }`
 
-/** Publish new information **/
+`
 @Override
 public void onSensorChanged(SensorEvent event) {
     Log.d(TAG, "SensorEvent: " + event.values[0]);
     StringMessage msg = new StringMessage(""+event.values[0]);
     mTopic.publish(msg);
-}
+}`
