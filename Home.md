@@ -15,7 +15,7 @@ Add the library to your manifest
 
 Here's an example code to get you started...
 
-`/** Initialise the connection **/
+`
 private void setupROSBridge()
 {
     mROSBridge = ROSBridge.getROSBridge();
@@ -24,7 +24,7 @@ private void setupROSBridge()
     mTopic = new Topic("HR", Message.MessageType.STRING);
     mROSBridge.addTopic(mTopic);
     mTopic.advertise();
-}
+}`
 
 /** Publish new information **/
 @Override
@@ -32,4 +32,4 @@ public void onSensorChanged(SensorEvent event) {
     Log.d(TAG, "SensorEvent: " + event.values[0]);
     StringMessage msg = new StringMessage(""+event.values[0]);
     mTopic.publish(msg);
-}`
+}
